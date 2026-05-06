@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coaching Infrastructure — Pitch Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #0A0A0A;
+  --white: #F5F3EE;
+  --accent: #C8F55A;
+  --accent2: #FF6B35;
+  --gray: #1C1C1C;
+  --gray3: #888;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* FIXED NAV */
+.topnav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 40px;
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.topnav-logo {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--white);
+}
+.topnav-links {
+  display: flex; gap: 6px;
+}
+.topnav-links a {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--gray3);
+  text-decoration: none;
+  padding: 5px 12px;
+  border-radius: 100px;
+  transition: all 0.2s;
+  letter-spacing: 0.04em;
+}
+.topnav-links a:hover {
+  color: var(--white);
+  background: rgba(255,255,255,0.07);
+}
+
+/* SECTIONS */
+section {
+  min-height: 100vh;
+  scroll-snap-align: start;
+  padding: 120px 10% 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+section + section {
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* BG GLOW */
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+section > *:not(.glow) { position: relative; z-index: 1; }
+
+/* TYPOGRAPHY */
+.label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gray3);
+  margin-bottom: 40px;
+}
+
+.d-xl {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(52px, 8vw, 110px);
+  line-height: 1.0;
+}
+.d-lg {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(38px, 5.5vw, 72px);
+  line-height: 1.05;
+}
+.d-md {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(28px, 3.5vw, 48px);
+  line-height: 1.1;
+}
+
+.accent { color: var(--accent); }
+.accent2 { color: var(--accent2); }
+
+.body-lg { font-size: 18px; line-height: 1.75; color: rgba(245,243,238,0.65); font-weight: 300; }
+.body-md { font-size: 15px; line-height: 1.7; color: rgba(245,243,238,0.6); font-weight: 300; }
+.body-sm { font-size: 13px; line-height: 1.6; color: rgba(245,243,238,0.45); }
+
+.divider {
+  width: 40px; height: 2px;
+  background: var(--accent);
+  margin: 28px 0;
+}
+
+/* TAG */
+.tag {
+  display: inline-block;
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 5px 13px; border-radius: 100px;
+  border: 1px solid rgba(255,255,255,0.14);
+  color: var(--gray3);
+}
+.tag-green { background: rgba(200,245,90,0.1); border-color: rgba(200,245,90,0.28); color: var(--accent); }
+.tag-orange { background: rgba(255,107,53,0.1); border-color: rgba(255,107,53,0.28); color: var(--accent2); }
+
+/* CARD */
+.card {
+  background: var(--gray);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 28px 32px;
+}
+.card-green {
+  background: rgba(200,245,90,0.05);
+  border: 1px solid rgba(200,245,90,0.2);
+  border-radius: 16px;
+  padding: 28px 32px;
+}
+
+/* GRID HELPERS */
+.row { display: flex; gap: 20px; flex-wrap: wrap; }
+.col { flex: 1; min-width: 260px; }
+.mt8 { margin-top: 8px; }
+.mt16 { margin-top: 16px; }
+.mt24 { margin-top: 24px; }
+.mt32 { margin-top: 32px; }
+.mt48 { margin-top: 48px; }
+.mt64 { margin-top: 64px; }
+
+/* STAT CARD */
+.stat-grid { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
+.stat-box {
+  flex: 1; min-width: 160px;
+  background: var(--gray);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px;
+  padding: 24px 28px;
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1;
+}
+.stat-lbl { font-size: 12px; color: var(--gray3); margin-top: 8px; line-height: 1.4; }
+
+/* TABLE */
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 20px; }
+.tbl th {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--gray3);
+  text-align: left; padding: 8px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.tbl td {
+  padding: 11px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: rgba(245,243,238,0.78);
+  vertical-align: top;
+}
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tr:hover td { background: rgba(255,255,255,0.02); }
+.has-app { color: var(--accent2); font-size: 11px; font-weight: 500; }
+.no-app { color: var(--accent); font-size: 11px; font-weight: 500; }
+
+/* MODEL COMPARE */
+.model-grid { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 32px; }
+.model-box {
+  flex: 1; min-width: 280px;
+  background: var(--gray);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 32px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.model-box.rec { background: rgba(200,245,90,0.05); border-color: rgba(200,245,90,0.25); }
+.mrow { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.mrow:last-child { border-bottom: none; }
+.mkey { color: var(--gray3); }
+.mval { font-weight: 500; text-align: right; }
+
+/* CANVAS */
+.canvas { display: grid; gap: 10px; margin-top: 32px; }
+.canvas-row { display: flex; gap: 10px; }
+.cc {
+  background: var(--gray);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 20px 22px;
+  flex: 1;
+}
+.cc.green { background: rgba(200,245,90,0.07); border-color: rgba(200,245,90,0.2); }
+.cc-title {
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 10px;
+}
+.cc ul { padding-left: 14px; }
+.cc li { font-size: 12px; color: rgba(245,243,238,0.7); margin-bottom: 5px; line-height: 1.4; }
+
+/* ROADMAP */
+.roadmap { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
+.rbox {
+  flex: 1; min-width: 220px;
+  background: var(--gray);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 28px;
+}
+.rnum {
+  font-family: var(--font-display);
+  font-size: 56px; font-weight: 800;
+  color: rgba(200,245,90,0.18); line-height: 1;
+}
+.rperiod {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--accent); margin-top: 6px;
+}
+.ritems { margin-top: 18px; display: flex; flex-direction: column; gap: 9px; }
+.ritem { font-size: 13px; color: rgba(245,243,238,0.68); display: flex; gap: 8px; align-items: flex-start; }
+.ritem::before { content: '→'; color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+
+/* UA GRID */
+.ua { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 32px; }
+.ua-box {
+  background: var(--gray);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px;
+  padding: 22px 24px;
+}
+.ua-title { font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+.ua-body { font-size: 13px; color: var(--gray3); line-height: 1.55; }
+
+/* ASK */
+.ask { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 24px; }
+.abox {
+  flex: 1; min-width: 240px;
+  background: var(--gray);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 28px;
+}
+.abox.green { background: rgba(200,245,90,0.05); border-color: rgba(200,245,90,0.22); }
+.atype { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray3); margin-bottom: 14px; }
+.aitem { font-size: 13px; color: rgba(245,243,238,0.72); margin-bottom: 9px; padding-left: 16px; position: relative; line-height: 1.5; }
+.aitem::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+
+/* QUOTE */
+.quote {
+  border-left: 3px solid var(--accent);
+  padding: 4px 0 4px 24px;
+  font-size: clamp(16px, 2vw, 22px);
+  line-height: 1.6;
+  color: rgba(245,243,238,0.8);
+  font-style: italic;
+  font-weight: 300;
+  max-width: 640px;
+  margin-top: 28px;
+}
+
+/* FEATURE LIST */
+.features { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+.feat { display: flex; gap: 16px; align-items: flex-start; }
+.feat-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+.feat-title { font-size: 14px; font-weight: 500; }
+.feat-body { font-size: 12px; color: var(--gray3); margin-top: 3px; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="topnav-logo">Coaching Infrastructure · Founded at Boğaziçi University</div>
+  <div class="topnav-links">
+    <a href="#s1">Cover</a>
+    <a href="#s2">Problem</a>
+    <a href="#s3">Solution</a>
+    <a href="#s4">Market</a>
+    <a href="#s5">Business Model</a>
+    <a href="#s6">Competition</a>
+    <a href="#s7">Canvas</a>
+    <a href="#s8">Why Us</a>
+    <a href="#s9">Ask</a>
+  </div>
+</nav>
+
+<!-- S1: COVER -->
+<section id="s1">
+  <div class="glow" style="width:700px;height:700px;background:radial-gradient(circle,rgba(200,245,90,0.07) 0%,transparent 70%);top:-200px;right:-150px;"></div>
+  <div class="label">01 — Overview</div>
+  <div style="margin-bottom:18px;"><span class="tag tag-green">B2B · SaaS · Fitness Tech</span></div>
+  <div class="d-xl">The <span class="accent">coaching</span><br>infrastructure<br>layer.</div>
+  <div class="divider"></div>
+  <div class="body-lg" style="max-width:560px;">White-label mobile platforms built exclusively for online fitness coaches — turning PDF-based chaos into a branded, scalable digital product.</div>
+  <div style="margin-top:48px;display:flex;align-items:center;gap:24px;">
+    <div>
+      <div style="font-size:14px;font-weight:500;">Efe Kocasaraç</div>
+      <div class="body-sm">Founded at Boğaziçi University · Istanbul, 2025</div>
+    </div>
+    <div style="width:1px;height:32px;background:rgba(255,255,255,0.1);"></div>
+    <div class="body-sm" style="font-style:italic;">Demo Day Presentation</div>
+  </div>
+</section>
+
+<!-- S2: PROBLEM -->
+<section id="s2">
+  <div class="glow" style="width:600px;height:600px;background:radial-gradient(circle,rgba(255,107,53,0.07) 0%,transparent 70%);bottom:-200px;left:-150px;"></div>
+  <div class="label">02 — The Problem</div>
+  <div class="d-lg">I started lifting. My coach<br>sent me a <span class="accent2">PDF.</span></div>
+  <div class="quote">"I looked at his side of things. He was managing 200+ clients through WhatsApp, spreadsheets, and Wix links. No tracking. No retention. No real product."</div>
+  <div class="row mt32">
+    <div class="col card">
+      <span class="tag tag-orange" style="margin-bottom:16px;">The coach's reality</span>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+        <div class="body-md">📄 Sends the same PDF to 200 clients</div>
+        <div class="body-md">💬 Tracks progress via WhatsApp</div>
+        <div class="body-md">🔗 Sells through Wix or Linktree</div>
+        <div class="body-md">❌ Zero retention data, zero app experience</div>
+      </div>
+    </div>
+    <div class="col card">
+      <span class="tag tag-orange" style="margin-bottom:16px;">Real example</span>
+      <div style="font-family:var(--font-display);font-size:22px;font-weight:800;">Ertan Balaban</div>
+      <div class="body-sm" style="margin-top:4px;">180K Instagram · 202K YouTube</div>
+      <div class="divider" style="width:24px;margin:16px 0;"></div>
+      <div class="body-md">Still selling via Wix with PDF deliverables in 2025. No branded app. No in-app purchase flow. No retention mechanism. This is the standard — not the exception.</div>
+    </div>
+  </div>
+  <div style="margin-top:28px;" class="body-md">This is not a niche problem. <strong style="color:var(--white);">It's the industry standard.</strong></div>
+</section>
+
+<!-- S3: SOLUTION -->
+<section id="s3">
+  <div class="label">03 — The Solution</div>
+  <div class="d-lg">A <span class="accent">branded mobile app</span><br>for every coach.<br>Built by us. Sold as infrastructure.</div>
+  <div class="divider"></div>
+  <div class="row mt32">
+    <div class="col" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;">For the coach</div>
+        <div class="body-md">Their name. Their brand. Their content. We build the technical layer — they own the product experience.</div>
+      </div>
+      <div class="card">
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;">For the client</div>
+        <div class="body-md">Video programs, progress tracking, in-app purchase of 12-week plans — all inside one polished app.</div>
+      </div>
+      <div class="card">
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;">For the market</div>
+        <div class="body-md">We sell the same infrastructure to multiple coaches. B2B model. Recurring revenue. Zero B2B competition in Turkey today.</div>
+      </div>
+    </div>
+    <div class="col card">
+      <span class="tag tag-green" style="margin-bottom:20px;">Core features</span>
+      <div class="features">
+        <div class="feat"><div class="feat-icon">▶</div><div><div class="feat-title">Video program library</div><div class="feat-body">Replaces PDFs with structured video content organized by week and day</div></div></div>
+        <div class="feat"><div class="feat-icon">💳</div><div><div class="feat-title">In-app purchase flow</div><div class="feat-body">Monthly or 12-week program subscriptions — frictionless buying experience</div></div></div>
+        <div class="feat"><div class="feat-icon">📊</div><div><div class="feat-title">Progress tracking dashboard</div><div class="feat-body">Coach sees all clients in one place — data-driven retention</div></div></div>
+        <div class="feat"><div class="feat-icon">🏷️</div><div><div class="feat-title">Full white-label branding</div><div class="feat-body">Coach's name, colors, logo — their product, their identity</div></div></div>
+        <div class="feat"><div class="feat-icon">🔔</div><div><div class="feat-title">Push notifications & check-ins</div><div class="feat-body">Automated engagement to reduce churn and increase lifetime value</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S4: MARKET -->
+<section id="s4">
+  <div class="label">04 — Market Opportunity</div>
+  <div class="d-md">A <span class="accent">$18.7B global market</span> —<br>and Turkey's coaches are running on PDFs.</div>
+  <div class="stat-grid">
+    <div class="stat-box"><div class="stat-num accent">$18.7B</div><div class="stat-lbl">Global online fitness coaching market, 2024<br>→ $52.1B by 2033 at 13.2% CAGR</div></div>
+    <div class="stat-box"><div class="stat-num accent2">72.6%</div><div class="stat-lbl">Market revenue flowing through mobile app platforms — app dominance is clear</div></div>
+    <div class="stat-box"><div class="stat-num accent">1,000+</div><div class="stat-lbl">Active online fitness coaches in Turkey — estimated from platform data</div></div>
+    <div class="stat-box"><div class="stat-num accent2">$6.86B</div><div class="stat-lbl">Global fitness app market in 2024, growing at 7.96% annually to $10B by 2029</div></div>
+  </div>
+  <div style="margin-top:36px;">
+    <div style="font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--gray3);margin-bottom:6px;">Turkish online fitness coaches — potential B2B clients (no white-label solution exists)</div>
+    <div style="overflow-x:auto;">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Coach / Creator</th>
+            <th>Platform</th>
+            <th>Audience</th>
+            <th>App Status</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Ertan Balaban</td><td>IG · YT</td><td>180K · 202K</td><td><span class="no-app">No app — PDF/Wix</span></td><td>In active conversation — first target</td></tr>
+          <tr><td>Erhan Ünal (@fit.kultur)</td><td>IG</td><td>576K</td><td><span class="no-app">No dedicated app</span></td><td>Largest audience, high potential LTV</td></tr>
+          <tr><td>Mert Köksüren</td><td>IG</td><td>123K</td><td><span class="no-app">No app</span></td><td>Claims 3,000+ clients — high volume need</td></tr>
+          <tr><td>Simge Topcu</td><td>YT · IG</td><td>100K+</td><td><span class="no-app">No app</span></td><td>National athlete + online coach</td></tr>
+          <tr><td>Öykü Başar</td><td>IG · YT</td><td>100K+</td><td><span class="no-app">No app</span></td><td>Turkey's only female IFBB Pro</td></tr>
+          <tr><td>Aliyulla</td><td>IG</td><td>100K+</td><td><span class="no-app">No app</span></td><td>Arnold Classic champion — premium segment</td></tr>
+          <tr><td>Serdar Aktolga</td><td>IG · YT</td><td>80K+</td><td><span class="no-app">No app</span></td><td>15+ years active, large established client base</td></tr>
+          <tr><td>Betül Tevge</td><td>IG</td><td>60K+</td><td><span class="no-app">No app</span></td><td>2x bikini champion, coaching + personal brand</td></tr>
+          <tr><td>Ali Emine Pala</td><td>IG</td><td>50K+</td><td><span class="no-app">No app</span></td><td>#1 Turkish fitness influencer (Click Analytic)</td></tr>
+          <tr><td>Bugra Keskin</td><td>IG</td><td>70K+</td><td><span class="no-app">No app</span></td><td>IFBB Pro + gym owner — dual revenue structure</td></tr>
+          <tr><td>İzzettinaltunsoz</td><td>IG</td><td>60K+</td><td><span class="no-app">No app</span></td><td>Top 25 Turkish fitness (Click Analytic)</td></tr>
+          <tr><td>Baris Kuscu</td><td>IG</td><td>55K+</td><td><span class="no-app">No app</span></td><td>Top 25 Turkish fitness (Click Analytic)</td></tr>
+          <tr><td>Seda Altın</td><td>IG</td><td>400K</td><td><span class="no-app">No app</span></td><td>Large female audience, nutrition + fitness</td></tr>
+          <tr><td>Renad Əfəndiyev</td><td>IG</td><td>40K+</td><td><span class="no-app">No app</span></td><td>Personal training + diet planning coach</td></tr>
+          <tr><td><em style="color:var(--gray3);">— — —</em></td><td colspan="4"><em style="color:var(--gray3);font-size:12px;">Below: coaches who built their own apps — validates market willingness to invest, but none sell B2B</em></td></tr>
+          <tr><td>Arda</td><td>IG · YT</td><td>150K+</td><td><span class="has-app">Has own app</span></td><td>Self-built — not productized for others</td></tr>
+          <tr><td>Build Baran Kalaycı</td><td>YT · IG</td><td>200K+</td><td><span class="has-app">Has own app</span></td><td>Self-built — validates demand</td></tr>
+          <tr><td>Kalaycı Fitness</td><td>IG · YT</td><td>100K+</td><td><span class="has-app">Has own app</span></td><td>Custom-built — not resold to others</td></tr>
+          <tr><td>Tayyip Öztoprak</td><td>IG</td><td>80K+</td><td><span class="has-app">Has own app</span></td><td>Self-built only</td></tr>
+          <tr><td>Be Green</td><td>IG · YT</td><td>120K+</td><td><span class="has-app">Has own app</span></td><td>Nutrition-focused — proves investment willingness</td></tr>
+          <tr><td>Bob Gym</td><td>IG</td><td>90K+</td><td><span class="has-app">Has own app</span></td><td>Gym brand app — not individual coaching</td></tr>
+          <tr><td>Berkay Türkkan</td><td>IG · YT</td><td>75K+</td><td><span class="has-app">Has own app</span></td><td>Has app — segment is proven, peers don't</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card-green mt32">
+    <div class="body-md"><strong style="color:var(--white);">Our B2B addressable market:</strong> The 14+ coaches without apps represent the immediate pipeline. Each coach with 100–500+ active clients is a recurring revenue contract. The 7 coaches who already built apps prove the market — they just couldn't buy it.</div>
+  </div>
+</section>
+
+<!-- S5: BUSINESS MODEL -->
+<section id="s5">
+  <div class="label">05 — Business Model</div>
+  <div class="d-md">Two paths.<br>One recurring revenue engine.</div>
+  <div class="divider"></div>
+  <div class="model-grid">
+    <div class="model-box rec">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+        <div style="font-family:var(--font-display);font-size:28px;font-weight:800;">Model A</div>
+        <span class="tag tag-green">Recommended — Phase 1</span>
+      </div>
+      <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--accent);">Setup + Monthly Retainer</div>
+      <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:16px;display:flex;flex-direction:column;">
+        <div class="mrow"><span class="mkey">Setup fee</span><span class="mval">$800 – $1,500 USD</span></div>
+        <div class="mrow"><span class="mkey">Monthly retainer</span><span class="mval">$150 – $350 USD / mo</span></div>
+        <div class="mrow"><span class="mkey">Includes</span><span class="mval" style="font-size:12px;font-weight:400;color:rgba(245,243,238,0.55);">Hosting, updates, support, new features</span></div>
+        <div class="mrow"><span class="mkey">At 10 coaches</span><span class="mval accent">~$2,500 / mo MRR</span></div>
+        <div class="mrow"><span class="mkey">At 30 coaches</span><span class="mval accent">~$7,500 / mo MRR</span></div>
+      </div>
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(200,245,90,0.12);">
+        <div class="body-sm" style="color:rgba(200,245,90,0.8);">✓ Fast first revenue · Predictable cash flow · Easy to pitch and close</div>
+      </div>
+    </div>
+    <div class="model-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+        <div style="font-family:var(--font-display);font-size:28px;font-weight:800;">Model B</div>
+        <span class="tag">Phase 2 — Scale</span>
+      </div>
+      <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--gray3);">Revenue Share per End User</div>
+      <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:16px;display:flex;flex-direction:column;">
+        <div class="mrow"><span class="mkey">Setup fee</span><span class="mval">$300 – $500 USD</span></div>
+        <div class="mrow"><span class="mkey">Per active user / mo</span><span class="mval">$2 – $5 USD</span></div>
+        <div class="mrow"><span class="mkey">Example</span><span class="mval" style="font-size:12px;font-weight:400;color:rgba(245,243,238,0.55);">300 users × $3 = $900/mo per coach</span></div>
+        <div class="mrow"><span class="mkey">At 10 coaches</span><span class="mval">~$5,000 / mo</span></div>
+        <div class="mrow"><span class="mkey">At 30 coaches</span><span class="mval">~$18,000 / mo</span></div>
+      </div>
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.06);">
+        <div class="body-sm">✓ Higher ceiling · True SaaS model · Scales with coach's success</div>
+        <div class="body-sm" style="margin-top:6px;color:var(--gray3);">— Harder upfront sell · Revenue delayed</div>
+      </div>
+    </div>
+  </div>
+  <div class="card-green mt32">
+    <div class="body-md"><strong style="color:var(--white);">Strategy:</strong> Launch with Model A to generate fast revenue and proof of concept. Migrate high-volume coaches to Model B as their user bases grow. Hybrid contracts available — setup fee from A, revenue share from B.</div>
+  </div>
+</section>
+
+<!-- S6: COMPETITION -->
+<section id="s6">
+  <div class="label">06 — Competition & Timing</div>
+  <div class="d-md">The market exists.<br>The <span class="accent">B2B layer</span> doesn't.</div>
+  <div class="divider"></div>
+  <div class="row mt32">
+    <div class="col" style="display:flex;flex-direction:column;gap:14px;">
+      <div style="font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--gray3);margin-bottom:4px;">What exists today</div>
+      <div class="card" style="border-color:rgba(255,107,53,0.18);">
+        <span class="tag tag-orange" style="margin-bottom:14px;">Self-built — not B2B</span>
+        <div class="body-md">Arda, Build Baran Kalaycı, Tayyip Öztoprak, Be Green, Bob Gym, Berkay Türkkan all have apps — but built exclusively for their own coaching business. <strong style="color:var(--white);">None sell app infrastructure to other coaches.</strong></div>
+      </div>
+      <div class="card">
+        <span class="tag" style="margin-bottom:14px;">Global platforms</span>
+        <div class="body-md">Generic tools like Trainerize or MyPTHub exist globally — but they offer no localization, no Turkish-market pricing, no personal relationship, and no custom branding. Turkish coaches don't know them and don't use them.</div>
+      </div>
+      <div class="card-green">
+        <span class="tag tag-green" style="margin-bottom:14px;">The gap we fill</span>
+        <div class="body-md">Local, relationship-driven, fully branded B2B app builder. We understand the Turkish fitness market. We're already in the room with clients.</div>
+      </div>
+    </div>
+    <div class="col" style="display:flex;flex-direction:column;gap:14px;">
+      <div style="font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--gray3);margin-bottom:4px;">Why now</div>
+      <div class="card" style="text-align:center;padding:36px 28px;">
+        <div style="font-family:var(--font-display);font-size:52px;font-weight:800;line-height:1;">1</div>
+        <div class="body-md" style="margin-top:12px;">Competitor in Turkey building something similar — but for themselves, not as a product. <strong style="color:var(--white);">First-mover window is open right now.</strong></div>
+      </div>
+      <div class="card" style="text-align:center;padding:36px 28px;">
+        <div style="font-family:var(--font-display);font-size:52px;font-weight:800;line-height:1;" class="accent">Warm</div>
+        <div class="body-md" style="margin-top:12px;">We have an active conversation with Ertan Balaban (180K IG / 202K YT). Not a cold lead — a relationship. This is how we close the first deal.</div>
+      </div>
+      <div class="card" style="text-align:center;padding:36px 28px;">
+        <div style="font-family:var(--font-display);font-size:52px;font-weight:800;line-height:1;" class="accent">Now</div>
+        <div class="body-md" style="margin-top:12px;">App-based platforms capture 72.6% of online fitness revenue. The shift is happening. Coaches who don't adapt will lose clients to coaches who do.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S7: CANVAS -->
+<section id="s7">
+  <div class="label">07 — Business Model Canvas</div>
+  <div class="d-md">The full picture.</div>
+  <div class="canvas mt32">
+    <div class="canvas-row">
+      <div class="cc" style="flex:2;">
+        <div class="cc-title">Key Partners</div>
+        <ul>
+          <li>Freelance Flutter developers (Turkey)</li>
+          <li>Payment processors — Stripe, iyzico</li>
+          <li>App stores — Apple & Google Play</li>
+          <li>Investor / mentor network (via family advisor)</li>
+          <li>Boğaziçi University startup ecosystem</li>
+        </ul>
+      </div>
+      <div class="cc" style="flex:2;">
+        <div class="cc-title">Key Activities</div>
+        <ul>
+          <li>App development & App Store deployment</li>
+          <li>Coach onboarding & content migration</li>
+          <li>Monthly maintenance & feature updates</li>
+          <li>B2B sales & relationship management</li>
+          <li>Product iteration from user feedback</li>
+        </ul>
+      </div>
+      <div class="cc green" style="flex:3;">
+        <div class="cc-title" style="color:rgba(10,10,10,0.6);">Value Proposition</div>
+        <ul style="color:rgba(10,10,10,0.75);">
+          <li>Branded mobile app under coach's own name</li>
+          <li>In-app subscription & purchase system</li>
+          <li>Video program delivery — replaces PDF chaos</li>
+          <li>Client progress tracking dashboard</li>
+          <li>Zero technical knowledge needed from coach</li>
+          <li>10x more professional product experience</li>
+        </ul>
+      </div>
+      <div class="cc" style="flex:2;">
+        <div class="cc-title">Customer Relations</div>
+        <ul>
+          <li>Personal sales & 1-on-1 onboarding</li>
+          <li>Dedicated monthly support per coach</li>
+          <li>Regular check-in calls</li>
+          <li>Coach-to-coach referral program</li>
+        </ul>
+      </div>
+      <div class="cc" style="flex:2;">
+        <div class="cc-title">Customer Segments</div>
+        <ul>
+          <li>Turkish online fitness coaches (primary)</li>
+          <li>50K–500K follower range — established</li>
+          <li>Coaches selling 12-week programs</li>
+          <li>Future: nutrition coaches, yoga, pilates</li>
+        </ul>
+      </div>
+    </div>
+    <div class="canvas-row">
+      <div class="cc" style="flex:2;">
+        <div class="cc-title">Key Resources</div>
+        <ul>
+          <li>Technical: dev network + AI-assisted build</li>
+          <li>Capital: ~200K TL available, self-funded start</li>
+          <li>Network: investor & mentor access via family</li>
+          <li>Brand credibility: Boğaziçi University</li>
+          <li>Market access: existing coach relationships</li>
+        </ul>
+      </div>
+      <div class="cc" style="flex:2;">
+        <div class="cc-title">Channels</div>
+        <ul>
+          <li>Direct outreach — Instagram DM, calls</li>
+          <li>Coach referral network</li>
+          <li>Istanbul fitness ecosystem events</li>
+          <li>LinkedIn & personal brand content</li>
+        </ul>
+      </div>
+      <div class="cc" style="flex:3;">
+        <div class="cc-title">Cost Structure</div>
+        <ul>
+          <li>App dev per client: ~$500–$1,500 (freelancer)</li>
+          <li>Hosting & infra: ~$30–$80 / mo per app</li>
+          <li>App store fees: $99/yr (Apple) + $25 one-time (Google)</li>
+          <li>Sales & marketing: primarily time-based, low cash burn</li>
+          <li>Gross margin target: 70%+ at scale</li>
+        </ul>
+      </div>
+      <div class="cc green" style="flex:4;">
+        <div class="cc-title" style="color:rgba(10,10,10,0.6);">Revenue Streams</div>
+        <ul style="color:rgba(10,10,10,0.75);">
+          <li>Setup fee: $800–$1,500 per coach (upfront)</li>
+          <li>Monthly retainer: $150–$350 / coach / mo (Model A)</li>
+          <li>Per-user revenue share: $2–$5 / active user / mo (Model B)</li>
+          <li>Target: 30 coaches = $7,500–$10,500+ MRR within 18 months</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S8: WHY US -->
+<section id="s8">
+  <div class="label">08 — Why Us</div>
+  <div class="d-md">Unfair <span class="accent">advantages</span>,<br>not just ambition.</div>
+  <div class="divider"></div>
+  <div class="ua">
+    <div class="ua-box">
+      <div class="ua-title">🎓 Boğaziçi University</div>
+      <div class="ua-body">Access to Turkey's most prestigious university network. Credibility that opens doors for investor meetings and ecosystem entry from day one.</div>
+    </div>
+    <div class="ua-box">
+      <div class="ua-title">🤝 Active coach relationship</div>
+      <div class="ua-body">Already in conversation with Ertan Balaban (180K IG / 202K YT). Not a cold market — a warm pipeline. First deal is the closest deal.</div>
+    </div>
+    <div class="ua-box">
+      <div class="ua-title">💰 200K TL ready capital</div>
+      <div class="ua-body">No pre-revenue fundraise needed. First builds are self-funded. Capital deployed directly into sales, development, and client acquisition.</div>
+    </div>
+    <div class="ua-box">
+      <div class="ua-title">🕸️ Investor network access</div>
+      <div class="ua-body">Family advisor with deep ties across the Turkish startup ecosystem — angels, mentors, and B2B networks — available from launch.</div>
+    </div>
+    <div class="ua-box">
+      <div class="ua-title">⚡ First-mover positioning</div>
+      <div class="ua-body">One competitor building something similar — for themselves only, not B2B. The window to own this category is open right now.</div>
+    </div>
+    <div class="ua-box">
+      <div class="ua-title">📱 Both-sides market insight</div>
+      <div class="ua-body">Personal experience as a fitness client and as someone who has spoken with coaches directly. We understand the pain on both sides of the transaction.</div>
+    </div>
+  </div>
+</section>
+
+<!-- S9: ASK -->
+<section id="s9">
+  <div class="glow" style="width:600px;height:600px;background:radial-gradient(circle,rgba(200,245,90,0.07) 0%,transparent 70%);top:-100px;right:-100px;"></div>
+  <div class="label">09 — Roadmap & The Ask</div>
+  <div class="d-md">90 days to <span class="accent">first revenue</span>.<br>We're already executing.</div>
+  <div class="divider"></div>
+  <div class="roadmap">
+    <div class="rbox">
+      <div class="rnum">30</div>
+      <div class="rperiod">Days</div>
+      <div class="ritems">
+        <div class="ritem">Close first deal — Ertan Balaban or equivalent coach</div>
+        <div class="ritem">MVP app delivered & live on App Store / Google Play</div>
+        <div class="ritem">First setup fee collected ($800–$1,500)</div>
+        <div class="ritem">Second and third coach outreach initiated</div>
+      </div>
+    </div>
+    <div class="rbox">
+      <div class="rnum">60</div>
+      <div class="rperiod">Days</div>
+      <div class="ritems">
+        <div class="ritem">3 paying coaches onboarded on platform</div>
+        <div class="ritem">$450–$1,050 / mo in recurring revenue</div>
+        <div class="ritem">Coach referral loop activated</div>
+        <div class="ritem">Product iteration based on real client feedback</div>
+      </div>
+    </div>
+    <div class="rbox">
+      <div class="rnum">90</div>
+      <div class="rperiod">Days</div>
+      <div class="ritems">
+        <div class="ritem">5–8 coaches live on platform</div>
+        <div class="ritem">$750–$2,800 / mo MRR</div>
+        <div class="ritem">First rev-share contracts explored (Model B)</div>
+        <div class="ritem">Updated investor deck with live metrics</div>
+      </div>
+    </div>
+  </div>
+  <div class="ask mt32">
+    <div class="abox">
+      <div class="atype">From the jury</div>
+      <div class="aitem">Introductions to fitness industry operators or coaches in Istanbul</div>
+      <div class="aitem">Feedback on B2B pricing for the Turkish market</div>
+      <div class="aitem">Academic network connections in entrepreneurship and startups</div>
+    </div>
+    <div class="abox green">
+      <div class="atype" style="color:var(--accent);">From investors</div>
+      <div class="aitem">Low-ticket mentorship partnership — early equity access in exchange for ecosystem entry</div>
+      <div class="aitem">Introductions to portfolio coaches or influencer networks</div>
+      <div class="aitem">Strategic guidance on scaling B2B SaaS in emerging markets</div>
+    </div>
+  </div>
+  <div class="card-green mt32" style="text-align:center;padding:36px;">
+    <div style="font-family:var(--font-display);font-size:clamp(18px,2.5vw,26px);font-weight:800;">We're not asking you to bet on a vision. <span class="accent">We're already executing.</span></div>
+  </div>
+</section>
+
+</body>
+</html>
